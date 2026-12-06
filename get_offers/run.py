@@ -153,7 +153,12 @@ def main() -> None:
     listing = skroutz.fetch(listing_url, accept="text/html")
     graph = skroutz.fetch(graph_url, accept="application/json").json()
 
-    cards = BeautifulSoup(listing.text, "html.parser").select("li.product-card-redesigned")
+    # The page also has a strip of sponsored cards above the price-sorted list. Each of them repeats
+    # a card of that list, but in a shorter form that omits the shop's shipping fee when the card
+    # offers both Skroutz checkout and the shop's site, so only the price-sorted list is read.
+    cards = BeautifulSoup(listing.text, "html.parser").select(
+        ".sku-list.final-price-sorted li.product-card-redesigned"
+    )
     if not cards:
         raise RuntimeError(
             f"The shops list at {listing_url} has no product cards. "
@@ -161,14 +166,7 @@ def main() -> None:
         )
 
     offers = []
-    seen_card_ids = set()
     for card in cards:
-        # A paid placement repeats, at the top of the list and with the same details, a card that
-        # also appears in price order, so a card that was already read is not counted twice.
-        card_id = card["data-card-id"]
-        if card_id in seen_card_ids:
-            continue
-        seen_card_ids.add(card_id)
         offers.extend(parse_card(card))
 
     # Skroutz sorts the list by price plus shipping, but a card with two offers is placed once,
