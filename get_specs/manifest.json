@@ -1,0 +1,11 @@
+{
+  "name": "get_specs",
+  "description": "Return the specifications of one Skroutz.gr product, given its id or its URL, together with the product's name and a link. The specifications are the label and value pairs of the product's 'Χαρακτηριστικά' section, grouped under their headings, such as 'Διαστάσεις'. Takes a product id from search_products or a skroutz.gr product URL.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "product": {
+      "type": "string",
+      "description": "A Skroutz.gr product, either its numeric id or its URL, for example '62020533'."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "get_offers",
+  "description": "Return the shops that sell one Skroutz.gr product: the 15 cheapest offers, each with the price of the shop, its shipping cost, delivery estimate, shop rating and location, and the lowest price recorded over the last 3 months, 6 months and all time. Takes a product id from search_products or a skroutz.gr product URL.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "product": {
+      "type": "string",
+      "description": "A Skroutz.gr product, either its numeric id or its URL, for example '62020533'."
+    }
+  }
+}

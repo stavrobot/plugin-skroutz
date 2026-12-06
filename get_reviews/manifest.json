@@ -1,0 +1,15 @@
+{
+  "name": "get_reviews",
+  "description": "Return the customer reviews of a Skroutz.gr product, given its id or its URL, with the product's overall rating, its number of reviews and Skroutz's AI summary of the reviews when there is one. At most 30 reviews are available and they are the most recent ones; the limit chooses how many to return. Reviews without text are left out.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "product": {
+      "type": "string",
+      "description": "A Skroutz.gr product, either its numeric id or its URL, for example '62020533'."
+    },
+    "limit": {
+      "type": "integer",
+      "description": "How many reviews to return, from 1 to 30. The default is 10."
+    }
+  }
+}

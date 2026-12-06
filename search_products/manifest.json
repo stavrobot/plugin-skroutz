@@ -1,0 +1,15 @@
+{
+  "name": "search_products",
+  "description": "Search Skroutz.gr and return up to 20 products, cheapest-first when asked, with the lowest price offered by any shop. Each product comes with its id, which the other Skroutz tools accept. A search with no matches returns an empty list.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "query": {
+      "type": "string",
+      "description": "What to search for, for example 'lego' or 'bosch wqg243b9gr'."
+    },
+    "sort": {
+      "type": "string",
+      "description": "Either 'relevance' (the default) or 'price_ascending'."
+    }
+  }
+}
